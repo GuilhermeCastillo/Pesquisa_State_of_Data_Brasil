@@ -1,0 +1,9 @@
+Guarde aqui os prints do console da AWS que comprovam cada etapa:
+
+  - o bucket no S3, com as pastas bronze, silver, gold, config e scripts
+  - os três CSVs na Bronze, com o tamanho de cada um
+  - cada job (job_silver e job_gold) com status Succeeded, e o trecho final dos logs
+  - as tabelas da Silver e da Gold no catálogo do Glue
+  - as consultas do Athena com o resultado
+
+Evite mostrar credenciais e, se o material for público, o número da conta (aparece no nome do bucket).

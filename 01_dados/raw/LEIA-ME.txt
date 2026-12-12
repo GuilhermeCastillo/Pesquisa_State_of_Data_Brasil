@@ -1,0 +1,4 @@
+  state_of_data_2023.csv   (Kaggle: State of Data Brazil 2023-2024)
+  state_of_data_2024.csv   (Kaggle: State of Data Brazil 2024-2025)
+  state_of_data_2025.csv   (Kaggle: State of Data Brazil 2025-2026)
+

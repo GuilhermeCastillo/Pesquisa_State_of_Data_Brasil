@@ -1,0 +1,46 @@
+﻿ordem,coluna_silver,grupo,tipo,origem_2023,origem_2024,origem_2025,regra,pct_nulos_2023,pct_nulos_2024,pct_nulos_2025
+1,id_respondente,identificacao,string,derivada,derivada,derivada,ano_pesquisa + '_' + id_original (chave única entre os anos),,,
+2,ano_pesquisa,identificacao,inteiro,derivada,derivada,derivada,"constante por arquivo: 2023, 2024 ou 2025 (ano da coleta)",,,
+3,id_original,identificacao,string,"('P0', 'id')",0.a_token,0.a_token,"copiar; chave de origem (única, exceto linhas 100% duplicadas)",0.0,0.0,0.0
+4,idade,perfil,inteiro,"('P1_a ', 'Idade')",1.a_idade,1.a_idade,copiar,0.0,0.0,0.0
+5,faixa_idade,perfil,categoria,"('P1_a_1 ', 'Faixa idade')",1.a.1_faixa_idade,1.a.1_faixa_idade,copiar,0.0,0.0,0.0
+6,genero,perfil,categoria,"('P1_b ', 'Genero')",1.b_genero,1.b_genero,copiar,0.0,0.0,0.0
+7,cor_raca_etnia,perfil,categoria,"('P1_c ', 'Cor/raca/etnia')",1.c_cor/raca/etnia,1.c_cor/raca/etnia,copiar,0.0,0.0,0.1
+8,pcd,perfil,categoria,"('P1_d ', 'PCD')",1.d_pcd,1.d_pcd,copiar,0.0,0.0,0.0
+9,vive_no_brasil,perfil,booleano,"('P1_g ', 'vive_no_brasil')",1.g_vive_no_brasil,1.g_vive_no_brasil,copiar,0.0,0.0,0.0
+10,estado_onde_mora,perfil,categoria,"('P1_i ', 'Estado onde mora')",1.i_estado_onde_mora,1.i_estado_onde_mora,copiar; conferir grafia dos estados,2.3,2.7,3.5
+11,regiao_onde_mora,perfil,categoria,"('P1_i_2 ', 'Regiao onde mora')",1.i.2_regiao_onde_mora,1.i.2_regiao_onde_mora,copiar,2.3,2.7,3.6
+12,nivel_de_ensino,perfil,categoria,"('P1_l ', 'Nivel de Ensino')",1.l_nivel_de_ensino,1.l_nivel_de_ensino,copiar,0.0,0.0,0.0
+13,area_de_formacao,perfil,categoria,"('P1_m ', 'Área de Formação')",1.m_área_de_formação,1.m_área_de_formação,copiar; ver mapa de categorias,2.1,1.8,2.1
+14,exp_prejudicada_nao_acredito,diversidade,0/1,"('P1_e_1 ', 'Não acredito que minha experiência profissional seja afetada')",1.e.1_Não acredito que minha experiência profissional seja afetada,1.e.1_Não acredito que minha experiência profissional seja afetada,copiar; nulo = pergunta não exibida,48.6,49.4,49.0
+15,exp_prejudicada_cor_raca,diversidade,0/1,"('P1_e_2 ', 'Experiencia prejudicada devido a minha Cor Raça Etnia')","1.e.2_Sim, devido a minha Cor/Raça/Etnia","1.e.2_Sim, devido a minha Cor/Raça/Etnia",copiar; nulo = pergunta não exibida,48.6,49.4,49.0
+16,exp_prejudicada_genero,diversidade,0/1,"('P1_e_3 ', 'Experiencia prejudicada devido a minha identidade de gênero')","1.e.3_Sim, devido a minha identidade de gênero","1.e.3_Sim, devido a minha identidade de gênero",copiar; nulo = pergunta não exibida,48.6,49.4,49.0
+17,exp_prejudicada_pcd,diversidade,0/1,"('P1_e_4 ', 'Experiencia prejudicada devido ao fato de ser PCD')","1.e.4_Sim, devido ao fato de ser PCD","1.e.4_Sim, devido ao fato de ser PCD",copiar; nulo = pergunta não exibida,48.6,49.4,49.0
+18,situacao_de_trabalho,trabalho,categoria,"('P2_a ', 'Qual sua situação atual de trabalho?')",2.a_situação_de_trabalho,2.a_situação_de_trabalho,copiar (13 categorias idênticas); base do filtro de estagiários na Gold,0.0,0.0,0.0
+19,setor,trabalho,categoria,"('P2_b ', 'Setor')",2.b_setor,2.b_setor,copiar,10.2,6.8,7.6
+20,numero_de_funcionarios,trabalho,categoria,"('P2_c ', 'Numero de Funcionarios')",2.c_numero_de_funcionarios,2.c_numero_de_funcionarios,copiar; ver mapa de categorias,10.2,6.8,7.6
+21,flag_trabalhando,trabalho,booleano,derivada,derivada,derivada,"setor IS NOT NULL (setor, faixa salarial e modelo de trabalho ficam nulos nas mesmas linhas nos 3 anos)",,,
+22,atua_como_gestor,trabalho,0/1,"('P2_d ', 'Gestor?')",2.d_atua_como_gestor,2.d_atua_como_gestor,copiar,10.2,6.8,7.6
+23,cargo_como_gestor,trabalho,categoria,"('P2_e ', 'Cargo como Gestor')",2.e_cargo_como_gestor,2.e_cargo_como_gestor,copiar; só gestores respondem,83.1,80.0,79.2
+24,cargo_atual,trabalho,categoria,"('P2_f ', 'Cargo Atual')",2.f_cargo_atual,2.f_cargo_atual,copiar; só NÃO gestores respondem,27.1,26.8,28.4
+25,cargo_harmonizado,trabalho,categoria,derivada,derivada,derivada,"mapa de cargo_atual (02_de_para_categorias.csv); nulo para gestores, que respondem cargo_como_gestor",,,
+26,nivel,trabalho,categoria,"('P2_g ', 'Nivel')",2.g_nivel,2.g_nivel,copiar (original; Staff+ só em 2025); só NÃO gestores respondem,27.1,26.8,28.4
+27,nivel_carreira,trabalho,categoria,derivada,derivada,derivada,'Gestor' se atua_como_gestor = 1; senão o nivel original (inclui Staff+); nulo se não trabalha,,,
+28,nivel_comparavel,trabalho,categoria,derivada,derivada,derivada,nivel_carreira com Staff+ somado a Sênior (comparável nos 3 anos),,,
+29,faixa_salarial,trabalho,categoria,"('P2_h ', 'Faixa salarial')",2.h_faixa_salarial,2.h_faixa_salarial,corrigir rótulos com erro de digitação (ver mapa de categorias),10.2,6.8,7.6
+30,salario_min,trabalho,inteiro,derivada,derivada,derivada,limite inferior da faixa (02_de_para_categorias.csv),,,
+31,salario_max,trabalho,inteiro,derivada,derivada,derivada,limite superior da faixa; nulo na faixa aberta (acima de R$ 40.001),,,
+32,salario_ponto_medio,trabalho,decimal,derivada,derivada,derivada,ponto médio da faixa (ex.: de 3.001 a 4.000 vira 3.500); na faixa aberta usa o limite inferior (conservador),,,
+33,tempo_experiencia_dados,trabalho,categoria,"('P2_i ', 'Quanto tempo de experiência na área de dados você tem?')",2.i_tempo_de_experiencia_em_dados,2.i_tempo_de_experiencia_em_dados,copiar,10.2,6.8,7.6
+34,tempo_experiencia_dados_comparavel,trabalho,categoria,derivada,derivada,derivada,"mapa de tempo_experiencia_dados: 3-4, 4-6 e 5-6 viram 'de 3 a 6 anos'",,,
+35,tempo_experiencia_ti,trabalho,categoria,"('P2_j ', 'Quanto tempo de experiência na área de TI/Engenharia de Software você teve antes de começar a trabalhar na área de dados?')",2.j_tempo_de_experiencia_em_ti,2.j_tempo_de_experiencia_em_ti,copiar,10.2,6.8,7.6
+36,modelo_trabalho_atual,trabalho,categoria,"('P2_r ', 'Atualmente qual a sua forma de trabalho?')",2.r_modelo_de_trabalho_atual,2.q_modelo_de_trabalho_atual,copiar; atenção: o código da pergunta muda em 2025 (2.q),10.2,6.8,7.6
+37,modelo_trabalho_ideal,trabalho,categoria,"('P2_s ', 'Qual a forma de trabalho ideal para você?')",2.s_modelo_de_trabalho_ideal,2.r_modelo_de_trabalho_ideal,copiar; atenção: o código da pergunta muda em 2025 (2.r),10.2,6.8,7.6
+38,satisfeito_atualmente,satisfacao,0/1,"('P2_k ', 'Você está satisfeito na sua empresa atual?')",2.k_satisfeito_atualmente,2.k_satisfeito_atualmente,copiar,10.2,6.8,7.6
+39,planos_mudar_emprego_6m,satisfacao,categoria,"('P2_n ', 'Você pretende mudar de emprego nos próximos 6 meses?')",2.n_planos_de_mudar_de_emprego_6m,2.n_planos_de_mudar_de_emprego_6m,copiar,10.2,6.8,7.6
+40,funcao_de_atuacao,funcao,categoria,"('P4_a ', 'Mesmo que esse não seja seu cargo formal, você considera que sua atuação no dia a dia, reflete alguma das opções listadas abaixo?')",4.a_funcao_de_atuacao,4.a_funcao_de_atuacao,copiar; pergunta só aparece para parte dos respondentes,29.1,27.2,35.7
+41,ia_nao_usa,ia,0/1,"('P4_m_1 ', 'Não uso soluções de AI Generativa com foco em produtividade')",4.m.1 Não uso soluções de AI Generativa com foco em produtividade,4.j.1 Não uso soluções de AI Generativa com foco em produtividade,copiar; atenção: o código muda em 2025 (4.j),28.7,30.6,39.7
+42,ia_usa_gratuita,ia,0/1,"('P4_m_2 ', 'Uso soluções gratuitas de AI Generativa com foco em produtividade')",4.m.2 Uso soluções gratuitas de AI Generativa com foco em produtividade,4.j.2 Uso soluções gratuitas de AI Generativa com foco em produtividade,copiar; atenção: o código muda em 2025 (4.j),28.7,30.6,39.7
+43,ia_usa_paga_propria,ia,0/1,"('P4_m_3 ', 'Uso e pago pelas soluções de AI Generativa com foco em produtividade')",4.m.3 Uso e pago pelas soluções de AI Generativa com foco em produtividade,4.j.3 Uso e pago pelas soluções de AI Generativa com foco em produtividade,copiar; atenção: o código muda em 2025 (4.j),28.7,30.6,39.7
+44,ia_empresa_paga,ia,0/1,"('P4_m_4 ', 'A empresa que trabalho paga pelas soluções de AI Generativa com foco em produtividade')",4.m.4 A empresa que trabalho paga pelas soluções de AI Generativa com foco em produtividade,4.j.4 A empresa que trabalho paga pelas soluções de AI Generativa com foco em produtividade,copiar; atenção: o código muda em 2025 (4.j),28.7,30.6,39.7
+45,ia_usa_copilot,ia,0/1,"('P4_m_5 ', 'Uso soluções do tipo Copilot')",4.m.5 Uso soluções do tipo Copilot,4.j.5 Uso soluções do tipo Copilot,copiar; atenção: o código muda em 2025 (4.j),28.7,30.6,39.7

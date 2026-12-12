@@ -1,0 +1,12 @@
+Aqui ficam as 7 tabelas da Gold exportadas do Athena (Baixar CSV dos resultados), com estes nomes:
+
+  gold_perfil_mercado.csv
+  gold_remuneracao.csv
+  gold_genero.csv
+  gold_gap_salarial.csv
+  gold_tecnologias_adocao.csv
+  gold_ia_adocao.csv
+  gold_satisfacao_mobilidade.csv
+
+O Athena baixa os arquivos com um código no nome: renomeie cada um para o nome da tabela.
+O notebook de 04_analises lê esta pasta.

@@ -1,0 +1,15 @@
+# dados brutos e resultados gerados não vão para o repositório
+01_dados/raw/*.csv
+01_dados/hashes_bronze.csv
+ferramentas_opcionais/data/
+02_exploracao/saidas/
+# ambiente e arquivos temporários
+venv/
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+spark-warehouse/
+metastore_db/
+# credenciais nunca entram no projeto
+.env
+*.pem

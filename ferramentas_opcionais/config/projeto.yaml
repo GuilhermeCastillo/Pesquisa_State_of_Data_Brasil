@@ -1,0 +1,29 @@
+# Configuração única do projeto. O mesmo código roda nos dois ambientes:
+# troque "ambiente" para "aws" (Fase 3) e preencha o bucket; nada mais muda no código.
+ambiente: local            # local | aws
+
+anos: [2023, 2024, 2025]   # ano da coleta (convenção do projeto)
+
+# nome do arquivo bruto de cada ano (em 01_dados/raw/ na máquina local)
+arquivos_bronze:
+  2023: state_of_data_2023.csv
+  2024: state_of_data_2024.csv
+  2025: state_of_data_2025.csv
+
+gold:
+  excluir_estagiarios: true   # filtro das comparações salariais (a Silver mantém todos os estagiários)
+  tamanho_minimo_grupo: 30    # grupos menores são marcados como amostra_pequena
+
+camadas:                   # prefixos do data lake (viram pastas localmente e prefixos no S3)
+  bronze: bronze
+  silver: silver
+  gold: gold
+
+local:
+  raiz_raw: ../01_dados/raw
+  raiz_lake: data/lake
+  raiz_docs: ../01_dados/de_para
+
+aws:
+  raiz_lake: s3://SEU-BUCKET          # preencher na Fase 3
+  raiz_docs: s3://SEU-BUCKET/config   # onde os dois CSVs de de-para serão enviados

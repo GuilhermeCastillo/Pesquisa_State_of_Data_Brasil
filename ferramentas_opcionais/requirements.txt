@@ -1,0 +1,7 @@
+pyspark==3.5.3
+pyyaml
+pandas<3
+matplotlib
+duckdb
+jupyter
+boto3
