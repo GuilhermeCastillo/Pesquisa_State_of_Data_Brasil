@@ -43,7 +43,7 @@ pipeline_state_of_data_brasil/
 3. O processamento roda no painel da AWS. O roteiro em 03_aws/roteiro_passo_a_passo.md traz cada passo: bucket e pastas no S3, upload dos arquivos, os dois jobs do Glue (Silver e Gold), os crawlers e as consultas no Athena.
 4. As 7 tabelas da Gold são exportadas do Athena em CSV e guardadas em 01_dados/athena_exports.
 5. O notebook de 04_analises lê esses CSVs e gera os gráficos em 04_analises/graficos.
-6. Em 06_entrega ficam a apresentação e a cópia consolidada do código.
+6. Em 06_entrega ficam a apresentação
 
 ## O que vai para a AWS e o que fica só no computador
 
