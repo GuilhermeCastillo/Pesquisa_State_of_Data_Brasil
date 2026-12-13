@@ -1,17 +1,3 @@
-"""Job do Glue: Silver -> Gold (7 tabelas analíticas).
-
-COMO USAR NO PAINEL DO GLUE (passo a passo completo em 03_aws/roteiro_passo_a_passo.md):
-  1. Suba o arquivo 03_aws/scripts_para_s3/gold.py para s3://SEU-BUCKET/scripts/gold.py
-  2. Crie um job "Script editor" (Spark, Python), nome job_gold, e cole ESTE arquivo inteiro.
-     Em Job details, mude o "Script filename" para job_gold.py.
-  3. Em Job parameters, crie:  --raiz_lake  =  s3://SEU-BUCKET
-     (opcionais: --excluir_estagiarios = true ou false, e --tamanho_minimo_grupo = 30)
-  4. Perfil IAM: LabRole. Requested number of workers: 2 (G.1X). Timeout: 15 minutos.
-
-Pré-requisito: o job da Silver já ter rodado (a Gold lê silver/silver_respondentes e silver/silver_tecnologias).
-A lógica vive em gold.py (a mesma que roda no computador). Se o gold.py não estiver disponível como
-módulo, este script baixa s3://SEU-BUCKET/scripts/gold.py sozinho.
-"""
 import sys
 
 # --- parâmetros: no Glue vêm do painel; localmente (para teste) vêm da linha de comando ---

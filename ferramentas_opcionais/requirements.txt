@@ -4,4 +4,3 @@ pandas<3
 matplotlib
 duckdb
 jupyter
-boto3

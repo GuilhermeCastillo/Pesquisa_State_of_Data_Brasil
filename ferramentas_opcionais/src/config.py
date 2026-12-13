@@ -1,7 +1,8 @@
-"""Leitura da configuração e resolução de caminhos (local ou AWS).
+"""Leitura da configuração e resolução de caminhos, para a simulação local.
 
 Por quê: o código de transformação nunca escreve um caminho "na mão". Ele recebe os
-caminhos daqui, então a mesma função roda no seu computador e no Glue.
+caminhos daqui, então a mesma função roda no seu computador e no Glue (lá, o job monta
+seus próprios caminhos a partir do parâmetro raiz_lake; veja 03_aws/jobs_glue).
 """
 from pathlib import Path
 import yaml
@@ -22,29 +23,19 @@ def carregar_config(arquivo="config/projeto.yaml"):
 
 
 def caminhos(cfg):
-    """Devolve os caminhos usados pelo Spark (strings) e, no ambiente local, as pastas (Path)."""
-    amb = cfg["ambiente"]
-    base = cfg[amb]
+    """Devolve os caminhos usados pelo Spark (strings) e as pastas (Path), para o ambiente local."""
+    base = cfg["local"]
     camadas = cfg["camadas"]
-    if amb == "local":
-        lake = (RAIZ_PROJETO / base["raiz_lake"]).resolve()
-        return {
-            "ambiente": "local",
-            "raw_dir": (RAIZ_PROJETO / base["raiz_raw"]).resolve(),
-            "docs_dir": (RAIZ_PROJETO / base["raiz_docs"]).resolve(),
-            "bronze_dir": lake / camadas["bronze"],
-            "silver_dir": lake / camadas["silver"],
-            "gold_dir": lake / camadas["gold"],
-            "bronze": _uri(lake / camadas["bronze"]),
-            "silver": _uri(lake / camadas["silver"]),
-            "gold": _uri(lake / camadas["gold"]),
-            "docs": _uri((RAIZ_PROJETO / base["raiz_docs"]).resolve()),
-        }
-    raiz = base["raiz_lake"].rstrip("/")
+    lake = (RAIZ_PROJETO / base["raiz_lake"]).resolve()
     return {
-        "ambiente": "aws",
-        "bronze": f"{raiz}/{camadas['bronze']}",
-        "silver": f"{raiz}/{camadas['silver']}",
-        "gold": f"{raiz}/{camadas['gold']}",
-        "docs": base["raiz_docs"].rstrip("/"),
+        "ambiente": "local",
+        "raw_dir": (RAIZ_PROJETO / base["raiz_raw"]).resolve(),
+        "docs_dir": (RAIZ_PROJETO / base["raiz_docs"]).resolve(),
+        "bronze_dir": lake / camadas["bronze"],
+        "silver_dir": lake / camadas["silver"],
+        "gold_dir": lake / camadas["gold"],
+        "bronze": _uri(lake / camadas["bronze"]),
+        "silver": _uri(lake / camadas["silver"]),
+        "gold": _uri(lake / camadas["gold"]),
+        "docs": _uri((RAIZ_PROJETO / base["raiz_docs"]).resolve()),
     }

@@ -3,7 +3,6 @@ Estas ferramentas não são necessárias para a entrega. O projeto roda inteiro 
 run_local.py        roda Bronze, Silver e Gold no computador (precisa de Java 11 ou 17 e PySpark).
                     Serve para testar o código sem gastar crédito do laboratório.
 consultar_local.py  roda as consultas de 03_aws/consultas_athena no computador, no lugar do Athena.
-aws_bronze.py       envia os arquivos para a AWS por script (precisa das credenciais do Learner Lab).
 
 Uso, de dentro desta pasta:
 

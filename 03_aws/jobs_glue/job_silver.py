@@ -1,17 +1,3 @@
-"""Job do Glue: Bronze -> Silver.
-
-COMO USAR NO PAINEL DO GLUE (resumo; o passo a passo completo está em 03_aws/roteiro_passo_a_passo.md):
-  1. Suba o arquivo 03_aws/scripts_para_s3/silver.py para s3://SEU-BUCKET/scripts/silver.py
-  2. Crie um job "Script editor" (Spark, Python), nome job_silver, e cole ESTE arquivo inteiro.
-     Em Job details, mude o "Script filename" para job_silver.py.
-  3. Em Job parameters, crie:  --raiz_lake  =  s3://SEU-BUCKET
-  4. Perfil IAM: LabRole. Requested number of workers: 2 (G.1X). Timeout: 15 minutos.
-  (Opcional: em Advanced properties > Python library path, informe s3://SEU-BUCKET/scripts/silver.py.
-   Se o campo estiver vazio ou errado, o script baixa o silver.py da pasta scripts/ sozinho.)
-
-A lógica de transformação vive em silver.py (a mesma que roda no computador). Este arquivo só lê o
-parâmetro, monta os caminhos, chama as funções e grava o resultado.
-"""
 import sys
 
 # --- parâmetros: no Glue vêm do painel; localmente (para teste) vêm da linha de comando ---

@@ -55,7 +55,7 @@ Fica só no computador: os notebooks, os gráficos, a documentação e as ferram
 
 ## Ferramentas opcionais
 
-A pasta ferramentas_opcionais tem dois recursos que não são necessários para a entrega. Um deles roda o pipeline inteiro no computador, o que exige Java e serve para testar sem gastar crédito do laboratório. O outro envia os arquivos para a AWS por script, o que exige as credenciais do Learner Lab. Veja o LEIA-ME da pasta.
+A pasta ferramentas_opcionais tem um recurso que não é necessário para a entrega: roda o pipeline inteiro (Bronze, Silver, Gold e as consultas) no computador, o que exige Java e serve para testar sem gastar crédito do laboratório. Veja o LEIA-ME da pasta.
 
 ## Cuidados
 
