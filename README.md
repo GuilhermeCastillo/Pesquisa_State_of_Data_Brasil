@@ -56,7 +56,3 @@ Fica só no computador: os notebooks, os gráficos, a documentação e as ferram
 ## Ferramentas opcionais
 
 A pasta ferramentas_opcionais tem um recurso que não é necessário para a entrega: roda o pipeline inteiro (Bronze, Silver, Gold e as consultas) no computador, o que exige Java e serve para testar sem gastar crédito do laboratório. Veja o LEIA-ME da pasta.
-
-## Cuidados
-
-Credenciais da AWS nunca entram no projeto. Os jobs e os crawlers do Glue têm custo, então use poucos recursos (2 workers) e timeout curto. Mantenha sempre a cópia local de tudo, porque o laboratório pode ser reiniciado.
